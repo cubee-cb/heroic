@@ -1,24 +1,16 @@
 /*
-  * unreal theme combined with the colours from the built-in dracula theme, plus some custom bits.
-  * store icons are hidden by default and only fade in when the game is hovered, so you can see the entire cover.
-  * change the overall accent colour with --themecol and --themecol-hover
-  *
-  * unreal: https://github.com/Heroic-Games-Launcher/heroic-themes/blob/main/Unreal/unreal.css
-  * built-in themes (dracula): https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/blob/main/src/frontend/themes.scss
-  */
+ * change the overall accent colour with --themecol and --themecol-hover
+ */
 
 body.EmmiTech {
   --themecol: #ccbbee;
   --themecol-hover: #eeaaff;
-  --transition-duration: 0.15s;
-  --transition-function-in: ease-out;
-  --transition-function-out: ease-in;
-  --game-width: 128px;
-  --radius-xs: 2px;
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
+  --game-width: 132px;
+  --radius-xs: 4px;
+  --radius-sm: 12px;
+  --radius-md: 24px;
+  --radius-lg: 32px;
+  --radius-xl: 48px;
 
   --accent: var(--themecol);
   --accent-overlay: var(--themecol);
@@ -26,6 +18,7 @@ body.EmmiTech {
   --background: #121212ff;
   --body-background: #202020ff;
   --overlay-background: #FFFFFF66;
+  --overlay-background-hover: var(--accent);
   --background-darker: var(--body-background);
   --current-background: var(--body-background);
   --navbar-background: #18181C;
@@ -61,6 +54,7 @@ body.EmmiTech {
   --status-warning: #993333;
 }
 
+/* remove a bunch of unnecessary margins */
 .libraryHeader {
   padding: 0;
   margin: var(--space-md-fixed);
@@ -70,16 +64,23 @@ body.EmmiTech {
   margin: 0;
 }
 
-.alphabet-filter-container {
-  display: none;
-}
-
 .librarySectionHeader {
   margin: 0;
 }
 
+/* remove the alphabet filter */
+.alphabet-filter-container {
+  display: none;
+}
+
+/* make sidebar slightly thinner */
 .Sidebar {
   --sidebar-width: 200px !important;
+}
+
+/* fix the first lane missing its lower margin */
+.gameList .firstLane {
+  margin-block-end: unset !important;
 }
 
 /* hide some sidebar elements for conciseness */
@@ -94,19 +95,8 @@ body.EmmiTech {
   display: none;
 }
 
-/* hide the store icon unless the game cover is hovered */
-.StoreBadge, .GameActionButton:not(.updateIcon) {
-  --top: auto;
-  --right: auto;
-  --bottom: 4px;
-  --left: 4px;
-
-  visibility: hidden;
-  opacity: 0;
-  transition: var(--transition-function-out) var(--transition-duration);
-}
-
-.StoreBadge,
+/* give buttons on game cards a frosted effect */
+.gameCard .StoreBadge,
 .gameCard>.icons>.settingsIcon,
 .gameCard>.icons>.GameActionButton
 {
@@ -116,30 +106,24 @@ body.EmmiTech {
   width: 32px;
   height: 32px;
   transform: translateY(0);
-  transition: var(--transition-function-out) var(--transition-duration);
+  transition: opacity .18s ease,transform .18s ease;
 }
 
 .gameCard:hover .StoreBadge,
+.gameCard:hover>.icons>.settingsIcon,
 .gameCard:hover>.icons>.GameActionButton:not(.updateIcon)
 {
   visibility: visible;
   opacity: 1;
-  transition: var(--transition-function-in) var(--transition-duration);
+  transition: opacity .18s ease,transform .18s ease;
 }
 
-.gameCard,
-.gameCard .gameImg
-{
-  transition: var(--transition-function-out) var(--transition-duration);
-}
-
-.gameCard:hover,
-.gameCard:hover .gameImg
-{
-  transform: scale(110%);
-  transition: var(--transition-function-in) var(--transition-duration);
-}
-
+/* make game list cards smaller */
 .gameList {
   grid-template-columns: repeat(auto-fill, minmax(var(--game-width), 1fr));
+}
+
+/* hide text labels from top-bar buttons */
+.Button--secondary>.Button__label {
+  displaay: none;
 }
