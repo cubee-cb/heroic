@@ -125,5 +125,5 @@ body.EmmiTech {
 
 /* hide text labels from top-bar buttons */
 .Button--secondary>.Button__label {
-  displaay: none;
+  display: none;
 }
