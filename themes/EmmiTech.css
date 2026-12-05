@@ -11,6 +11,7 @@ body.EmmiTech {
   --radius-md: 24px;
   --radius-lg: 32px;
   --radius-xl: 48px;
+  --filter-shadow:  drop-shadow(2px 4px 4px rgb(0 0 0 / 0.3));
 
   --accent: var(--themecol);
   --accent-overlay: var(--themecol);
@@ -64,8 +65,10 @@ body.EmmiTech {
   margin: 0;
 }
 
+/* remove the section headers */
 .librarySectionHeader {
   margin: 0;
+  display: none;
 }
 
 /* remove the alphabet filter */
@@ -79,8 +82,9 @@ body.EmmiTech {
 }
 
 /* fix the first lane missing its lower margin */
-.gameList .firstLane {
-  margin-block-end: unset !important;
+.gameList.firstLane {
+  margin-block-end: unset;
+  margin-bottom: var(--space-md);
 }
 
 /* hide some sidebar elements for conciseness */
@@ -118,12 +122,44 @@ body.EmmiTech {
   transition: opacity .18s ease,transform .18s ease;
 }
 
+/* give game images a slight zoom effect on hover */
+.gameCard .gameImg,
+.gameCard .justPlayedImg
+{
+  scale: 100%;
+  transition: scale .5s ease;
+}
+.gameCard:hover .gameImg,
+.gameCard:hover .justPlayedImg
+{
+  scale: 110%;
+  transition: scale .5s ease;
+}
+
+/* add a frosted effect to the top bar */
+.libraryStickyTop {
+  background: linear-gradient(
+    var(--body-background),
+    transparent
+  );
+  backdrop-filter: blur(5px);
+}
+
 /* make game list cards smaller */
 .gameList {
   grid-template-columns: repeat(auto-fill, minmax(var(--game-width), 1fr));
 }
 
 /* hide text labels from top-bar buttons */
-.Button--secondary>.Button__label {
+.Button[data-tour="library-console-mode"]>.Button__label,
+.Button[data-tour="library-add-game"]>.Button__label {
   display: none;
+}
+
+/* add drop shadows */
+.libraryToolbar,
+.gameCardWrapper,
+.active
+{
+  filter: var(--filter-shadow)
 }

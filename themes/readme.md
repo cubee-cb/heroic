@@ -4,7 +4,7 @@ My custom/edited css themes for Heroic.
 
 ---
 
-[EmmiTech](EmmiTech.css) (Heroic 3.0) - My main theme for Heroic 3.0. Based on my 2.0 theme, it makes various adjustments to the layout and colour scheme, and hides a bunch of elements I don't need. Game cards are smaller and the overlay buttons use a frosted glass effect.
+[EmmiTech](EmmiTech.css) (Heroic 3.0.0-beta.2) - My main theme for Heroic 3.0. It makes various adjustments to the layout and colour scheme to bring the focus to the games list and strip away anything not strictly necessary taking up space. Also adds some pretty effects like frosted overlay buttons and header bar, shadows, and a zoom-in effect on game hover.
 ![EmmiTech preview image](.assets/EmmiTech.png)
 
 ---
